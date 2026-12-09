@@ -1,7 +1,7 @@
 {
   "name": "kubova-plugin",
   "displayName": "Kubova",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Plan container and pallet loads in 3D from Claude: pack cargo into shipping containers, see how many complete products fit in one container, and create a PDF load report. Connects to your Kubova account.",
   "author": {
     "name": "Kubova",
