@@ -2,3 +2,6 @@
 *.tgz
 dist/
 node_modules/
+
+# ChatGPT-only file, refused by the Claude directory; see integrations/sync-claude-copy.py in the source repo
+plugins/kubova-plugin/mcp.json
