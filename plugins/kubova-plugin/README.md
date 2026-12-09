@@ -29,7 +29,7 @@ Claude (claude.ai, Desktop, mobile): Settings → Connectors → add the custom 
 |---|---|
 | `pack_containers` | Loads a list of cartons into one or more containers, in bulk or on pallets, and returns the placements in loading order, utilization, weight, weight balance and any unplaced pieces. |
 | `estimate_capacity` | Counts how many complete products (sets of one or more cartons) fit in one container. |
-| `generate_report` | Creates a PDF load report with 3D views of a plan. |
+| `generate_report` | Creates a PDF load report with 3D views of a plan, and an interactive 3D view (link + small HTML file) to rotate the load and play it step by step. |
 | `verify_key` | Shows the signed-in account, workspace and plan. |
 | `send_feedback` | Sends feedback to the Kubova team, only when you ask. |
 
