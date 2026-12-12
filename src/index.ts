@@ -74,6 +74,18 @@ const PackInputSchema = z.object({
     .object({
       loadingDirection: z.enum(['floor-to-top', 'right-to-left']).optional(),
       maxContainers: z.number().int().positive().optional(),
+      // 'off' and layoutPriority are the per-calculation choices: the service takes them only while it offers them
+      // and answers an error otherwise (the service decides, this package only passes them on).
+      restraint: z
+        .enum(['dunnage', 'off'], {
+          errorMap: () => ({ message: "restraint accepts 'dunnage' or 'off' ('strict' is not available yet)" }),
+        })
+        .optional(),
+      layoutPriority: z
+        .enum(['least-filler', 'keep-together'], {
+          errorMap: () => ({ message: "layoutPriority accepts 'least-filler' or 'keep-together'" }),
+        })
+        .optional(),
     })
     .optional(),
 });
@@ -123,6 +135,26 @@ const PACK_INPUT_JSONSCHEMA = {
       properties: {
         loadingDirection: { type: 'string', enum: ['floor-to-top', 'right-to-left'] },
         maxContainers: { type: 'integer' },
+        restraint: {
+          type: 'string',
+          enum: ['dunnage', 'off'],
+          description:
+            'Load restraint check. When the service has the check turned on it applies to every plan, and each ' +
+            'container carries `restraint`: boxes that could tip or slide under transport accelerations with ' +
+            'nothing holding them, and the gaps to fill with dunnage (airbags, filler) as zones with position, size ' +
+            "and volume. 'off' skips the check for this plan, where the service offers that choice (it answers an " +
+            'error otherwise).',
+        },
+        layoutPriority: {
+          type: 'string',
+          enum: ['least-filler', 'keep-together'],
+          description:
+            'What the plan prefers once pieces loaded and containers used are equal (those always come first), ' +
+            "where the service offers the choice. 'least-filler' (default): boxes are moved to where they need less " +
+            "dunnage, even when that puts a product in more than one place. 'keep-together': a product is never " +
+            'split into more places to save dunnage; this may need more dunnage. The plan then carries `skuGroups`, ' +
+            'the number of separate places where boxes of one product stand together.',
+        },
       },
     },
   },
@@ -214,7 +246,7 @@ const CAPACITY_INPUT_JSONSCHEMA = {
 } as const;
 
 const server = new Server(
-  { name: 'kubova-mcp', version: '0.1.5' },
+  { name: 'kubova-mcp', version: '0.1.8' },
   { capabilities: { tools: {} } },
 );
 

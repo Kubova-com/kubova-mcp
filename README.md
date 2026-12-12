@@ -95,7 +95,11 @@ Same JSON shape — point your MCP-aware client at the package via `npx`.
   containers?: [ /* multiple types — Kubova picks the best mix */ ],
   options?: {
     loadingDirection?: "floor-to-top" | "right-to-left",
-    maxContainers?: number
+    maxContainers?: number,
+    restraint?: "dunnage" | "off",   // load restraint check; when the service has it on, each container carries
+                                     // `restraint`. "off" skips it for this plan, where the service offers that choice.
+    layoutPriority?: "least-filler" | "keep-together"   // what the plan prefers once pieces and containers are equal,
+                                     // where the service offers the choice; the plan then carries `skuGroups`
   }
 }
 ```
